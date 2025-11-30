@@ -146,7 +146,7 @@ int main(int argc, char** argv)
 
     struct Socket sock;
     unsigned int addr_len;
-    
+   
     bool loop = true;
     while (loop)
     {

@@ -3,7 +3,8 @@
 
 #include <string.h>
 
-void handle_connection(int fd);
+//int handle_connection(int fd);
 
+char* process_http(char* message);
 
 #endif
