@@ -32,7 +32,8 @@ struct Socket
     struct sockaddr_in addr;
 };
 
-void handle_connection(struct Socket* sock)
+/*
+void handle_connection(int fd)
 {
     char buffer[BUFF_SIZE];
     size_t packet_size;
@@ -44,8 +45,8 @@ void handle_connection(struct Socket* sock)
     if (message == NULL)
     {
         fprintf(stderr, "Failed to allocate memory for reading message");
-        send(sock->fd, "HTTP/1.1 404 Not Found\r\nServer: my_experiment\r\n", 47, 0);
-        close(sock->fd);
+        send(fd, "HTTP/1.1 404 Not Found\r\nServer: my_experiment\r\n", 47, 0);
+        close(fd);
         return;
     }
 
@@ -54,10 +55,10 @@ void handle_connection(struct Socket* sock)
     while (loop)
     {
         memset(buffer, 0, BUFF_SIZE);
-        if ((packet_size = recv(sock->fd, buffer, BUFF_SIZE, 0)) < 0)
+        if ((packet_size = recv(fd, buffer, BUFF_SIZE, 0)) < 0)
         {
-            fprintf(stderr, "Failed to read from connection %s\n", inet_ntoa(sock->addr.sin_addr));
-            close(sock->fd);
+            fprintf(stderr, "Failed to read from connection\n");
+            close(fd);
             return;
         }
 
@@ -85,15 +86,17 @@ void handle_connection(struct Socket* sock)
     printf("Recieved:\n%s\n", message);
 
     char* response = process_http(message);
-    if(send(sock->fd, response, strlen(response), 0) != strlen(response))
+    if(send(fd, response, strlen(response), 0) != strlen(response))
     {
         fprintf(stderr, "Failed to send response");
     }
 
 
-    printf("\nEnd of message. Closing connection %s\n", inet_ntoa(sock->addr.sin_addr));
-    close(sock->fd);
+    printf("\nEnd of message. Closing connection\n");
+    close(fd);
 }
+*/
+
 
 
 int main(int argc, char** argv)
@@ -158,7 +161,7 @@ int main(int argc, char** argv)
         }
         printf("Connection from %s\n", inet_ntoa(sock.addr.sin_addr));
 
-        handle_connection(&sock);
+        handle_connection(sock.fd);
     }
 
     close (pub_sock.fd);
